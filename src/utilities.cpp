@@ -6,13 +6,6 @@
 UtilityService utilities[MAX_RECORDS];
 int utilityCount = 0;
 
-void initSampleUtilities() {
-    utilities[0] = {401, "Water Distribution", "District A - North", "Normal", 64.5};
-    utilities[1] = {402, "Power Grid Sector 2", "District B - Central", "High Load", 88.2};
-    utilities[2] = {403, "Waste Management", "District C - East", "Normal", 52.0};
-    utilities[3] = {404, "Water Pumping Station", "District D - South", "Outage", 0.0};
-    utilityCount = 4;
-}
 
 int findUtilityIndexById(int id) {
     for (int i = 0; i < utilityCount; ++i) {

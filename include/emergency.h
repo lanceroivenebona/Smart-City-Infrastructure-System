@@ -15,7 +15,7 @@ struct EmergencyUnit {
 extern EmergencyUnit emergencyUnits[MAX_RECORDS];
 extern int emergencyCount;
 
-void initSampleEmergencyUnits();
+
 void emergencyManagementMenu();
 
 void addEmergencyUnit();

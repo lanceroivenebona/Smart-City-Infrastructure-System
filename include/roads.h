@@ -27,13 +27,5 @@ void viewRoads();
 void updateRoad();
 void deleteRoad();
 
-// Pointer & Dynamic Memory Demonstration
-void runTrafficSensorDiagnostics();
-
-// Helper utilities
-int findRoadIndexById(int id);
-void printRoadHeader();
-void printRoadRow(const Road& r);
-
 #endif
 

@@ -16,7 +16,6 @@ struct CitizenRequest {
 extern CitizenRequest requests[MAX_RECORDS];
 extern int requestCount;
 
-void initSampleRequests();
 void requestManagementMenu();
 
 void addRequest();

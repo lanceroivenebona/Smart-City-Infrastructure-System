@@ -16,7 +16,7 @@ struct Facility {
 extern Facility facilities[MAX_RECORDS];
 extern int facilityCount;
 
-void initSampleFacilities();
+
 void facilityManagementMenu();
 
 void addFacility();

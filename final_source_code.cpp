@@ -71,9 +71,6 @@ int utilityCount = 0;
 CitizenRequest requests[MAX_RECORDS];
 int requestCount = 0;
 
-// Forward declarations for cross-module calls
-void matrixMenu();
-
 
 // INPUT VALIDATION HELPERS
 
@@ -225,49 +222,6 @@ void deleteRoad() {
     std::cout << "[SUCCESS] Road #" << id << " deleted and array compacted.\n";
 }
 
-void runTrafficSensorDiagnostics() {
-    std::cout << "\n=== POINTER & DYNAMIC MEMORY SENSOR DIAGNOSTICS ===\n";
-    int sampleValue = (roadCount > 0) ? roads[0].trafficLevel : 5;
-    int* ptr = &sampleValue; // Pointer stores memory address of sampleValue
-
-    std::cout << "[Pointer Demo] Variable value: " << sampleValue << "\n";
-    std::cout << "[Pointer Demo] Memory address (&sampleValue): " << ptr << "\n";
-    std::cout << "[Pointer Demo] Dereferenced value (*ptr): " << *ptr << "\n";
-
-    int sensorCount = getValidatedInt("Enter number of live IoT road sensors to allocate (1-20): ", 1, 20);
-
-    // Dynamic heap allocation using new[]
-    int* trafficData = new int[sensorCount];
-    std::cout << "[Heap] Allocated dynamic array of " << sensorCount
-              << " ints at address: " << trafficData << "\n";
-
-    int sum = 0;
-    int peak = 0;
-    for (int i = 0; i < sensorCount; ++i) {
-        // Simulated deterministic sensor feed derived from existing road records
-        int base = (roadCount > 0) ? roads[i % roadCount].trafficLevel : 4;
-        *(trafficData + i) = ((base + i * 2) % 10) + 1;
-        sum += trafficData[i];
-        if (trafficData[i] > peak) {
-            peak = trafficData[i];
-        }
-    }
-
-    std::cout << "Sensor Readings: [ ";
-    for (int i = 0; i < sensorCount; ++i) {
-        std::cout << trafficData[i] << " ";
-    }
-    std::cout << "]\n";
-    std::cout << std::fixed << std::setprecision(2)
-              << "Average Sensor Load: " << (static_cast<double>(sum) / sensorCount)
-              << " | Peak Load: " << peak << "/10\n";
-
-    // Mandatory memory cleanup to prevent memory leaks and dangling pointers
-    delete[] trafficData;
-    trafficData = nullptr;
-    std::cout << "[Heap] Memory released via delete[] and pointer reset to nullptr.\n";
-}
-
 void roadManagementMenu() {
     int choice = -1;
     while (choice != 0) {
@@ -278,18 +232,14 @@ void roadManagementMenu() {
                   << "[2] View All Roads\n"
                   << "[3] Update Road\n"
                   << "[4] Delete Road\n"
-                  << "[5] Run Dynamic Traffic Sensor Diagnostics\n"
-                  << "[6] City District Connectivity & Traffic Matrix\n"
                   << "[0] Back to Main Dashboard\n";
-        choice = getValidatedInt("Enter your choice: ", 0, 6);
+        choice = getValidatedInt("Enter your choice: ", 0, 4);
 
         switch (choice) {
             case 1: addRoad(); break;
             case 2: viewRoads(); break;
             case 3: updateRoad(); break;
             case 4: deleteRoad(); break;
-            case 5: runTrafficSensorDiagnostics(); break;
-            case 6: matrixMenu(); break;
             case 0: break;
         }
     }

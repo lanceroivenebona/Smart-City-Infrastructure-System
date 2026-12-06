@@ -6,14 +6,6 @@
 CitizenRequest requests[MAX_RECORDS];
 int requestCount = 0;
 
-void initSampleRequests() {
-    requests[0] = {501, "Maria Santos", "Road Repair", "District A - North", "High", "Pending"};
-    requests[1] = {502, "Jose Reyes", "Water Leak", "District D - South", "Critical", "In Progress"};
-    requests[2] = {503, "Elena Cruz", "Streetlight Outage", "District B - Central", "Medium", "Resolved"};
-    requests[3] = {504, "Carlos Mendoza", "Drainage Clearing", "District C - East", "High", "Pending"};
-    requests[4] = {505, "Ana Villanueva", "Traffic Signal Fault", "District B - Central", "Critical", "Resolved"};
-    requestCount = 5;
-}
 
 int findRequestIndexById(int id) {
     for (int i = 0; i < requestCount; ++i) {

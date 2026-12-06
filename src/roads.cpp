@@ -50,7 +50,7 @@ void addRoad() {
 
     std::string name = getNonEmptyLine("Enter Road Name: ");
     std::string location = getNonEmptyLine("Enter District/Location: ");
-    int traffic = getValidatedInt("Enter Traffic Level (1=Low to 10=Gridlock): ", 1, 10);
+    int traffic = getValidatedInt("Enter Traffic Level (1=Low to 10=High): ", 1, 10);
     std::string condition = getNonEmptyLine("Enter Road Condition (Good / Under Maintenance / Damaged): ");
 
     roads[roadCount] = {id, name, location, traffic, condition};

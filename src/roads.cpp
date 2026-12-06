@@ -123,8 +123,6 @@ void roadManagementMenu() {
                   << "[2] View All Roads\n"
                   << "[3] Update Road\n"
                   << "[4] Delete Road\n"
-                  << "[5] Run Dynamic Traffic Sensor Diagnostics\n"
-                  << "[6] City District Connectivity & Traffic Matrix\n"
                   << "[0] Back to Main Dashboard\n";
         choice = getValidatedInt("Enter your choice: ", 0, 6);
 

@@ -1,7 +1,7 @@
-//Final Project in Data Structure
-//Group Members: Eboña, Lance Roiven 
-//Reyes, Neil Angelo
-//Maruhom, Taha
+/*Final Project in Data Structure
+Group Members: Eboña, Lance Roiven 
+Reyes, Neil Angelo
+Maruhom, Taha*/
 
 #include <iostream>
 #include <string>
@@ -11,9 +11,7 @@
 constexpr int MAX_RECORDS = 50;
 constexpr int DISTRICT_COUNT = 4;
 
-// ============================================================================
-// DATA MODELS (STRUCTURES)
-// ============================================================================
+
 struct Road {
     int id;
     std::string name;
@@ -56,9 +54,8 @@ struct CitizenRequest {
     std::string status;   // "Pending", "In Progress", "Resolved"
 };
 
-// ============================================================================
 // FIXED-SIZE ARRAY STORAGE & LOGICAL COUNTERS
-// ============================================================================
+
 Road roads[MAX_RECORDS];
 int roadCount = 0;
 
@@ -77,9 +74,9 @@ int requestCount = 0;
 // Forward declarations for cross-module calls
 void matrixMenu();
 
-// ============================================================================
+
 // INPUT VALIDATION HELPERS
-// ============================================================================
+
 int getValidatedInt(const std::string& prompt, int minVal, int maxVal) {
     int value;
     while (true) {
@@ -124,7 +121,6 @@ std::string getNonEmptyLine(const std::string& prompt) {
     }
 }
 
-// --- MODULE: src/roads.cpp ---
 
 
 void initSampleRoads() {
@@ -310,7 +306,6 @@ void roadManagementMenu() {
     }
 }
 
-// --- MODULE: src/facilities.cpp ---
 
 
 void initSampleFacilities() {
@@ -449,8 +444,6 @@ void facilityManagementMenu() {
     }
 }
 
-// --- MODULE: src/emergency.cpp ---
-
 
 void initSampleEmergencyUnits() {
     emergencyUnits[0] = {301, "Ambulance Alpha-1", "District B - Central", "Available", "Standby"};
@@ -584,8 +577,6 @@ void emergencyManagementMenu() {
         }
     }
 }
-
-// --- MODULE: src/utilities.cpp ---
 
 
 void initSampleUtilities() {
@@ -865,7 +856,6 @@ void requestManagementMenu() {
     }
 }
 
-// --- MODULE: src/matrix.cpp ---
 
 // Adjacency Matrix representing direct arterial road links between Districts A, B, C, D
 static const int cityConnectivity[DISTRICT_COUNT][DISTRICT_COUNT] = {
@@ -1020,7 +1010,6 @@ void displaySystemInfo() {
               << "=========================================\n";
 }
 
-// --- MODULE: src/search.cpp ---
 // --- LINEAR SEARCH IMPLEMENTATIONS: O(n) ---
 int linearSearchRoadById(const Road arr[], int count, int targetId, int* comparisons) {
     *comparisons = 0;
@@ -1113,7 +1102,6 @@ int binarySearchRequestById(const CitizenRequest arr[], int count, int targetId,
     return -1;
 }
 
-// --- MODULE: src/sorting.cpp ---
 
 // --- SORT ORDER VERIFICATION ---
 bool isRoadsSortedById(const Road arr[], int count) {
@@ -1463,7 +1451,6 @@ void searchAndSortMenu() {
     }
 }
 
-// --- MODULE: src/main.cpp ---
 
 void initializeSystemData() {
     initSampleRoads();

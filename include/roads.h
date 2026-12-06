@@ -18,7 +18,7 @@ extern Road roads[MAX_RECORDS];
 extern int roadCount;
 
 // Initialization & Module Menu
-void initSampleRoads();
+
 void roadManagementMenu();
 
 // CRUD Operations

@@ -6,14 +6,7 @@ include "../include/facilities.h"
 Facility facilities[MAX_RECORDS];
 int facilityCount = 0;
 
-void initSampleFacilities() {
-    facilities[0] = {201, "QC General Hospital", "Hospital", "District B - Central", 650, "Operational"};
-    facilities[1] = {202, "Quezon Memorial Circle", "Park", "District A - North", 5000, "Operational"};
-    facilities[2] = {203, "National Teachers College", "School", "District C - East", 3200, "Operational"};
-    facilities[3] = {204, "City Hall Complex", "Government Office", "District B - Central", 1200, "Operational"};
-    facilities[4] = {205, "Amoranto Evacuation Hub", "Evacuation Center", "District D - South", 1500, "Standby"};
-    facilityCount = 5;
-}
+
 
 int findFacilityIndexById(int id) {
     for (int i = 0; i < facilityCount; ++i) {

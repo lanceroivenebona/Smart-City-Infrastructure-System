@@ -7,13 +7,7 @@
 #include "../include/algorithms.h"
 #include "../include/matrix.h"
 
-void initializeSystemData() {
-    initSampleRoads();
-    initSampleFacilities();
-    initSampleEmergencyUnits();
-    initSampleUtilities();
-    initSampleRequests();
-}
+
 
 void displayMainMenu() {
     std::cout << "\n=========================================\n"

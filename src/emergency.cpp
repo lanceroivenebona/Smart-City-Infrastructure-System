@@ -6,13 +6,6 @@
 EmergencyUnit emergencyUnits[MAX_RECORDS];
 int emergencyCount = 0;
 
-void initSampleEmergencyUnits() {
-    emergencyUnits[0] = {301, "Ambulance Alpha-1", "District B - Central", "Available", "Standby"};
-    emergencyUnits[1] = {302, "Fire Engine Bravo-4", "District A - North", "Dispatched", "En Route"};
-    emergencyUnits[2] = {303, "Police Patrol Delta-2", "District C - East", "Available", "Standby"};
-    emergencyUnits[3] = {304, "Rescue Squad Echo-9", "District D - South", "Dispatched", "On Scene"};
-    emergencyCount = 4;
-}
 
 int findEmergencyIndexById(int id) {
     for (int i = 0; i < emergencyCount; ++i) {

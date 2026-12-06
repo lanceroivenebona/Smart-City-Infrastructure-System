@@ -15,7 +15,7 @@ struct UtilityService {
 extern UtilityService utilities[MAX_RECORDS];
 extern int utilityCount;
 
-void initSampleUtilities();
+
 void utilityManagementMenu();
 
 void addUtility();

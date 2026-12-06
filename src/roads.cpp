@@ -7,14 +7,6 @@
 Road roads[MAX_RECORDS];
 int roadCount = 0;
 
-void initSampleRoads() {
-    roads[0] = {101, "Commonwealth Avenue", "District A - North", 9, "Good"};
-    roads[1] = {102, "EDSA Central Corridor", "District B - Central", 10, "Under Maintenance"};
-    roads[2] = {103, "Katipunan Avenue", "District C - East", 7, "Good"};
-    roads[3] = {104, "Quezon Avenue", "District A - West", 8, "Good"};
-    roads[4] = {105, "C-5 Southbound Link", "District D - South", 6, "Damaged"};
-    roadCount = 5;
-}
 
 int findRoadIndexById(int id) {
     for (int i = 0; i < roadCount; ++i) {

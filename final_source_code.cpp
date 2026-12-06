@@ -121,17 +121,6 @@ std::string getNonEmptyLine(const std::string& prompt) {
     }
 }
 
-
-
-void initSampleRoads() {
-    roads[0] = {101, "Commonwealth Avenue", "District A - North", 9, "Good"};
-    roads[1] = {102, "EDSA Central Corridor", "District B - Central", 10, "Under Maintenance"};
-    roads[2] = {103, "Katipunan Avenue", "District C - East", 7, "Good"};
-    roads[3] = {104, "Quezon Avenue", "District A - West", 8, "Good"};
-    roads[4] = {105, "C-5 Southbound Link", "District D - South", 6, "Damaged"};
-    roadCount = 5;
-}
-
 int findRoadIndexById(int id) {
     for (int i = 0; i < roadCount; ++i) {
         if (roads[i].id == id) {
@@ -306,17 +295,6 @@ void roadManagementMenu() {
     }
 }
 
-
-
-void initSampleFacilities() {
-    facilities[0] = {201, "QC General Hospital", "Hospital", "District B - Central", 650, "Operational"};
-    facilities[1] = {202, "Quezon Memorial Circle", "Park", "District A - North", 5000, "Operational"};
-    facilities[2] = {203, "National Teachers College", "School", "District C - East", 3200, "Operational"};
-    facilities[3] = {204, "City Hall Complex", "Government Office", "District B - Central", 1200, "Operational"};
-    facilities[4] = {205, "Amoranto Evacuation Hub", "Evacuation Center", "District D - South", 1500, "Standby"};
-    facilityCount = 5;
-}
-
 int findFacilityIndexById(int id) {
     for (int i = 0; i < facilityCount; ++i) {
         if (facilities[i].id == id) {
@@ -444,15 +422,6 @@ void facilityManagementMenu() {
     }
 }
 
-
-void initSampleEmergencyUnits() {
-    emergencyUnits[0] = {301, "Ambulance Alpha-1", "District B - Central", "Available", "Standby"};
-    emergencyUnits[1] = {302, "Fire Engine Bravo-4", "District A - North", "Dispatched", "En Route"};
-    emergencyUnits[2] = {303, "Police Patrol Delta-2", "District C - East", "Available", "Standby"};
-    emergencyUnits[3] = {304, "Rescue Squad Echo-9", "District D - South", "Dispatched", "On Scene"};
-    emergencyCount = 4;
-}
-
 int findEmergencyIndexById(int id) {
     for (int i = 0; i < emergencyCount; ++i) {
         if (emergencyUnits[i].id == id) {
@@ -576,15 +545,6 @@ void emergencyManagementMenu() {
             case 0: break;
         }
     }
-}
-
-
-void initSampleUtilities() {
-    utilities[0] = {401, "Water Distribution", "District A - North", "Normal", 64.5};
-    utilities[1] = {402, "Power Grid Sector 2", "District B - Central", "High Load", 88.2};
-    utilities[2] = {403, "Waste Management", "District C - East", "Normal", 52.0};
-    utilities[3] = {404, "Water Pumping Station", "District D - South", "Outage", 0.0};
-    utilityCount = 4;
 }
 
 int findUtilityIndexById(int id) {
@@ -713,16 +673,6 @@ void utilityManagementMenu() {
 }
 
 // --- MODULE: src/requests.cpp ---
-
-
-void initSampleRequests() {
-    requests[0] = {501, "Maria Santos", "Road Repair", "District A - North", "High", "Pending"};
-    requests[1] = {502, "Jose Reyes", "Water Leak", "District D - South", "Critical", "In Progress"};
-    requests[2] = {503, "Elena Cruz", "Streetlight Outage", "District B - Central", "Medium", "Resolved"};
-    requests[3] = {504, "Carlos Mendoza", "Drainage Clearing", "District C - East", "High", "Pending"};
-    requests[4] = {505, "Ana Villanueva", "Traffic Signal Fault", "District B - Central", "Critical", "Resolved"};
-    requestCount = 5;
-}
 
 int findRequestIndexById(int id) {
     for (int i = 0; i < requestCount; ++i) {
@@ -1003,7 +953,7 @@ void displaySystemInfo() {
               << "SYSTEM INFORMATION\n"
               << "=========================================\n"
               << "System Name : Smart City Infrastructure System\n"
-              << "Standard    : C++17 (Zero External Dependencies)\n"
+              << "Standard    : C++\n"
               << "Data Structs: Fixed Arrays, Structs, Pointers, Dynamic Arrays (new[]/delete[]), 2D Matrices\n"
               << "Algorithms  : Linear Search O(n), Binary Search O(log n), Bubble Sort O(n^2)\n"
               << "Max Capacity: " << MAX_RECORDS << " records per infrastructure domain\n"
@@ -1451,15 +1401,6 @@ void searchAndSortMenu() {
     }
 }
 
-
-void initializeSystemData() {
-    initSampleRoads();
-    initSampleFacilities();
-    initSampleEmergencyUnits();
-    initSampleUtilities();
-    initSampleRequests();
-}
-
 void displayMainMenu() {
     std::cout << "\n=========================================\n"
               << "SMART CITY INFRASTRUCTURE SYSTEM\n"
@@ -1476,8 +1417,6 @@ void displayMainMenu() {
 }
 
 int main() {
-    initializeSystemData();
-
     int choice = -1;
     while (choice != 0) {
         displayMainMenu();
@@ -1500,4 +1439,3 @@ int main() {
 
     return 0;
 }
-
